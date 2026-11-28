@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Personal website of Dastgeer H Siddapur, FP&amp;A leader in Bengaluru: business planning, budgeting, forecasting and P&amp;L management.">
+<title>Dastgeer H Siddapur</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: full-bleed deep-teal hero with an impact panel, then light bands: about, project cards with result badges, experience timeline, contact. */
+:root{
+  --bg:#f1f5f6; --surface:#ffffff; --fg:#12212a; --muted:#52646f; --line:#d3dde2;
+  --accent:#0a6a67; --accent-ink:#ffffff; --tint:#e0f0ee; --warm:#b4690e; --warm-tint:#fbefd9;
+  --hero-bg:#d9eee8; --hero-fg:#12303a; --hero-muted:#44626b; --hero-line:#b3d3cb; --hero-card:#ffffff; --hero-accent:#0a6a67; --card:#e9f4f1;
+  --display:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --body:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0b1216; --surface:#121c22; --fg:#e6edf1; --muted:#97a8b3; --line:#24323b;
+  --accent:#4cc3bd; --accent-ink:#06201f; --tint:#12302f; --warm:#f2b84b; --warm-tint:#33270f;
+  --hero-bg:#0f2a2e; --hero-fg:#e8f3f2; --hero-muted:#9dbcc0; --hero-line:#24454b; --hero-card:#163840; --hero-accent:#f2b84b; --card:#16252c; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0b1216; --surface:#121c22; --fg:#e6edf1; --muted:#97a8b3; --line:#24323b;
+  --accent:#4cc3bd; --accent-ink:#06201f; --tint:#12302f; --warm:#f2b84b; --warm-tint:#33270f;
+  --hero-bg:#0f2a2e; --hero-fg:#e8f3f2; --hero-muted:#9dbcc0; --hero-line:#24454b; --hero-card:#163840; --hero-accent:#f2b84b; --card:#16252c; color-scheme:dark;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6;margin:0}
+a{color:var(--accent)}
+a:focus-visible,.btn:focus-visible{outline:2px solid var(--hero-accent);outline-offset:3px;border-radius:3px}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* hero */
+.hero{background:var(--hero-bg);color:var(--hero-fg);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);}
+.hero .wrap{padding-block:0}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-block:20px}
+.mark{font-family:var(--mono);font-size:13px;letter-spacing:.06em;color:var(--hero-fg);display:flex;gap:6px 16px;flex-wrap:wrap;align-items:baseline}
+.mark b{font-weight:600}
+.mark span{color:var(--hero-muted)}
+.sechead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.sechead .kicker{margin:0}
+.home{font-family:var(--mono);font-size:12.5px;text-decoration:none;color:var(--accent);border:1px solid var(--line);background:var(--surface);padding:5px 12px;border-radius:999px}
+.home:hover{border-color:var(--accent)}
+.home:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav{display:flex;gap:22px;flex-wrap:wrap;font-size:14px}
+nav a{color:var(--hero-fg);text-decoration:none}
+nav a:hover{color:var(--hero-accent)}
+.hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:center;padding-block:56px 56px}
+.hero-grid>*{min-width:0}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--hero-accent);margin:0 0 18px}
+h1{font-size:clamp(2.6rem,7.4vw,5rem);line-height:.98;letter-spacing:-.035em;margin:0 0 22px;font-weight:700;text-wrap:balance}
+h1 span{color:var(--hero-accent)}
+.lede{font-size:clamp(1.05rem,2.2vw,1.25rem);color:var(--hero-muted);max-width:34em;margin:0 0 30px}
+.lede strong{color:var(--hero-fg);font-weight:600}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 22px;border-radius:6px;font-weight:600;font-size:15px;text-decoration:none}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{color:var(--hero-fg);border:1px solid var(--hero-muted)}
+.btn.ghost:hover{border-color:var(--hero-accent);color:var(--hero-accent)}
+.impact{background:var(--hero-card);border:1px solid var(--hero-line);border-radius:12px;padding:24px 24px 8px}
+.impact .tt{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--hero-muted);margin:0 0 6px}
+.win{padding-block:16px;border-top:1px solid var(--hero-line)}
+.win:first-of-type{border-top:0}
+.win .big{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:clamp(1.4rem,3.2vw,1.9rem);font-weight:500;color:var(--hero-accent);line-height:1.15}
+.win .t{font-size:14.5px;color:var(--hero-muted);margin-top:4px;line-height:1.45}
+.win .t b{color:var(--hero-fg);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--hero-line);margin-top:0}
+.stat{padding:22px 20px 26px 0;min-width:0}
+.stat+.stat{padding-left:20px;border-left:1px solid var(--hero-line)}
+.stat .n{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:clamp(1.6rem,4vw,2.4rem);font-weight:500;line-height:1.1}
+.stat .l{font-size:13px;color:var(--hero-muted);margin-top:6px;line-height:1.35}
+
+/* bands */
+section{padding-block:60px}
+.alt{background:var(--surface);border-block:1px solid var(--line)}
+h2{font-size:clamp(1.6rem,3.6vw,2.2rem);letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance;line-height:1.15}
+.sub{color:var(--muted);margin:0 0 36px;max-width:44em}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:48px}
+.about>*{min-width:0}
+.about p{margin:0 0 14px;max-width:38em}
+.label{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+.skills{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.skills li{font-size:13.5px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+
+/* project cards */
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.card.feature{grid-column:1/-1;display:grid;grid-template-columns:260px 1fr;gap:12px 32px;background:var(--hero-bg);color:var(--hero-fg);border-color:var(--hero-line)}
+.card.feature .co{color:var(--hero-muted)}
+.card.feature li{color:var(--hero-fg)}
+.card.feature .tags span{background:var(--hero-card);color:var(--hero-accent)}
+.card.feature .badge{background:var(--hero-card);color:var(--hero-accent);border-color:var(--hero-line)}
+.card.feature p{color:var(--hero-muted)}
+.card>*{min-width:0}
+.co{font-family:var(--mono);font-size:12.5px;color:var(--muted);letter-spacing:.02em}
+.card h3{font-size:1.2rem;letter-spacing:-.01em;margin:0;line-height:1.25;text-wrap:balance}
+.card p{margin:0;color:var(--muted);font-size:15.5px}
+.card ul{margin:0;padding-left:1.1em;font-size:15.5px}
+.card li{margin-bottom:6px}
+.badge{align-self:flex-start;font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:13px;font-weight:500;padding:6px 12px;border-radius:6px;background:var(--warm-tint);color:var(--warm);border:1px solid transparent}
+.feature .side{display:flex;flex-direction:column;gap:12px}
+.feature .big{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:clamp(1.8rem,4vw,2.6rem);font-weight:500;color:var(--hero-accent);line-height:1.1}
+.feature .big small{display:block;font-size:13px;color:var(--hero-muted);font-weight:400;margin-top:8px;letter-spacing:0}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.tags span{font-family:var(--mono);font-size:11.5px;padding:3px 8px;background:var(--tint);color:var(--accent);border-radius:4px}
+.more{margin-top:20px;padding:16px 18px;border:1px dashed var(--line);border-radius:10px;color:var(--muted);font-size:14.5px}
+
+/* timeline */
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.job{position:relative;padding:0 0 36px 40px}
+.job:last-child{padding-bottom:0}
+.job::before{content:"";position:absolute;left:0;top:7px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.alt .job::before{background:var(--surface)}
+.job.now::before{background:var(--accent)}
+.job .per{font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;color:var(--accent);margin:0 0 4px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.job .now-tag{background:var(--accent);color:var(--accent-ink);padding:1px 8px;border-radius:999px;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.job h3{font-size:1.25rem;margin:0;letter-spacing:-.01em;line-height:1.25}
+.job h3 span{font-weight:500;color:var(--muted)}
+.job ul{margin:12px 0 0;padding-left:1.1em;max-width:50em}
+.job li{margin-bottom:7px}
+.job li.hl{font-weight:500}
+.job li.hl::marker{color:var(--warm)}
+.edu{margin-top:44px;display:flex;gap:28px;flex-wrap:wrap;color:var(--muted);font-size:14.5px;padding-top:24px;border-top:1px solid var(--line)}
+.edu b{color:var(--fg);font-weight:600;display:block}
+
+/* contact */
+.contact{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.cc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;min-width:0}
+.cc .k{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.cc .v{font-family:var(--mono);font-size:15px;overflow-wrap:anywhere}
+footer{padding-block:28px 40px;color:var(--muted);font-size:13px;font-family:var(--mono)}
+
+@media (max-width:860px){
+  .hero-grid{grid-template-columns:1fr;gap:36px;padding-block:36px 40px}
+  .about{grid-template-columns:1fr;gap:32px}
+  .cards{grid-template-columns:1fr}
+  .card.feature{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(3){border-left:0;padding-left:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--hero-line)}
+  .contact{grid-template-columns:1fr}
+  section{padding-block:44px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="bar">
+      <span class="mark"><b>DASTGEER H SIDDAPUR</b><span>FP&amp;A · Business Planning · P&amp;L Management</span></span>
+      <nav aria-label="Sections"><a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+    </div>
+
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">FP&amp;A Leader · Bengaluru, India</p>
+        <h1>Dastgeer <span>H</span> Siddapur</h1>
+        <p class="lede">Twenty years turning cost, margin and headcount data into <strong>decisions CFOs act on</strong>. I plan, forecast and own P&amp;L for large business units, and I fix the cost and margin problems underneath them.</p>
+        <div class="cta">
+          <a class="btn primary" href="#projects">See my projects</a>
+          <a class="btn ghost" href="#contact">Get in touch</a>
+        </div>
+      </div>
+
+      <aside class="impact" aria-label="Selected results">
+        <p class="tt">Selected results</p>
+        <div class="win"><div class="big">Negative → +10%</div><div class="t"><b>Infosys BPM.</b> Took account margin from negative to 10% positive.</div></div>
+        <div class="win"><div class="big">Vendor-level forecast</div><div class="t"><b>Conduent.</b> Introduced it, plus a spend control mechanism that corrected cost movement.</div></div>
+        <div class="win"><div class="big">Pyramid + month-end</div><div class="t"><b>Accenture.</b> Improved the employee pyramid, cut headcount to meet the account's internal margin, and standardised the month-end template.</div></div>
+      </aside>
+    </div>
+
+    <div class="stats" role="list">
+      <div class="stat" role="listitem"><div class="n">20</div><div class="l">years in finance and FP&amp;A</div></div>
+      <div class="stat" role="listitem"><div class="n">$1.2B</div><div class="l">annual cost base planned and reported</div></div>
+      <div class="stat" role="listitem"><div class="n">40</div><div class="l">analysts led across 9 business units</div></div>
+      <div class="stat" role="listitem"><div class="n">4</div><div class="l">countries: India, Philippines, Guatemala, US</div></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="about">
+    <div class="wrap about">
+      <div>
+        <div class="sechead"><p class="kicker">About</p><a class="home" href="#top">↑ Home</a></div>
+        <h2>Finance that changes how the business runs</h2>
+        <p>I run planning, budgeting, forecasting and month-end P&amp;L close, and I work with CFO and CXO-level leaders to turn variances into action. I build executive dashboards, Capex and Opex controls and financial models that leadership uses to make real calls.</p>
+        <p>I currently lead a 40-member FP&amp;A team across 9 business units at Accenture. Before that I owned Shared Services P&amp;L reporting to the CFO across India, the Philippines and Guatemala, and supported board reporting through the CSC–DXC merger.</p>
+      </div>
+      <div>
+        <p class="label">Core skills</p>
+        <ul class="skills">
+          <li>AOP, budgeting, forecasting</li><li>Variance and bridge analysis</li><li>P&amp;L ownership</li><li>Capex and Opex control</li><li>Financial modelling</li><li>Business partnering</li><li>Executive dashboards and MIS</li><li>Team leadership</li><li>Advanced Excel</li><li>Essbase</li><li>JDE / MFRP</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="alt">
+    <div class="wrap">
+      <div class="sechead"><p class="kicker">Projects</p><a class="home" href="#top">↑ Home</a></div>
+      <h2>Work that moved the numbers</h2>
+      <p class="sub">Selected projects across five organisations. More will be added here.</p>
+
+      <div class="cards">
+        <article class="card">
+          <span class="co">Infosys BPM · 2006 – 2015</span>
+          <h3>Reducing cost and turning account margin positive</h3>
+          <p>Owned quarterly budgeting for the company's largest vertical, about 30% of total revenue, and analysed P&amp;L account by account to find where cost was leaking.</p>
+          <ul>
+            <li>Improved margin from negative to 10% positive.</li>
+            <li>Built account-level P&amp;L views that exposed the cost and margin drivers.</li>
+            <li>Presented variance analysis directly to the CFO.</li>
+          </ul>
+          <span class="badge">Negative → +10% margin</span>
+          <div class="tags"><span>Gross margin</span><span>Account P&amp;L</span><span>Cost reduction</span></div>
+        </article>
+
+        <article class="card">
+          <span class="co">Conduent · 2018 – 2022</span>
+          <h3>Vendor-level forecasting and a spend control mechanism</h3>
+          <p>Introduced vendor-level forecasting and a preventive spend control mechanism, which corrected cost movement.</p>
+          <ul>
+            <li>Forecast cost at vendor and PO level against budget.</li>
+            <li>Added Financial Controller approval roles on purchase requisitions.</li>
+            <li>Stopped Opex and Capex misclassification and wrong cost-centre bookings.</li>
+          </ul>
+          <span class="badge">Correct cost movement</span>
+          <div class="tags"><span>Forecasting</span><span>Controls</span><span>Capex / Opex</span></div>
+        </article>
+
+        <article class="card">
+          <span class="co">Accenture · 2022 – now</span>
+          <h3>Standard month-end, a healthier pyramid, margin on target</h3>
+          <p>Standardised the month-end template, reshaped the employee pyramid and reduced headcount so the account met its internal margin.</p>
+          <ul>
+            <li>One month-end template used across the team.</li>
+            <li>Improved the employee pyramid for the account.</li>
+            <li>Reduced headcount to meet the internal margin.</li>
+          </ul>
+          <span class="badge">Internal margin met</span>
+          <div class="tags"><span>Month-end close</span><span>Pyramid</span><span>Headcount</span></div>
+        </article>
+
+        <article class="card">
+          <span class="co">DXC Technology · 2016 – 2018</span>
+          <h3>Push-button head office cost allocation to the regions</h3>
+          <p>Built a repeatable process that allocates head office cost to every region with one controlled run, replacing manual allocation work.</p>
+          <ul>
+            <li>Allocated head office cost to all regions from one process.</li>
+            <li>Made the allocation consistent every cycle.</li>
+          </ul>
+          <div class="tags"><span>Cost allocation</span><span>Automation</span><span>Regional P&amp;L</span></div>
+        </article>
+
+        <article class="card">
+          <span class="co">DXC Technology · 2016 – 2018</span>
+          <h3>Legacy to new systems during the CSC–DXC merger</h3>
+          <p>Owned reconciliation between legacy CSC and new DXC systems for revenue and operating profit, so leadership could trust the numbers through the move.</p>
+          <ul>
+            <li>Reconciled revenue and operating profit across both systems.</li>
+            <li>Supported board reporting with the CEO and CFO.</li>
+            <li>Modelled acquisitions and dispositions.</li>
+          </ul>
+          <div class="tags"><span>M&amp;A</span><span>System migration</span><span>Reconciliation</span></div>
+        </article>
+
+        <article class="card">
+          <span class="co">Xerox Business Services · 2015 – 2016</span>
+          <h3>A roadmap to reduce headcount buffer</h3>
+          <p>On a major automotive client contract I built an FTE roadmap through to contract closure so the team carried less buffer than it needed.</p>
+          <ul>
+            <li>Reconciled headcount to billable FTE every month.</li>
+            <li>Ran attrition reporting and management reviews.</li>
+          </ul>
+          <div class="tags"><span>FTE planning</span><span>SLA reporting</span><span>Attrition</span></div>
+        </article>
+      </div>
+      <div class="more">More projects coming soon.</div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="sechead"><p class="kicker">Experience</p><a class="home" href="#top">↑ Home</a></div>
+      <h2>What I did at each company</h2>
+      <p class="sub">Five organisations, twenty years, one thread: making the numbers useful to the people who decide.</p>
+
+      <ol class="tl">
+        <li class="job now">
+          <p class="per">Aug 2022 – Present <span class="now-tag">Current</span></p>
+          <h3>Manager, FP&amp;A <span>· Accenture</span></h3>
+          <ul>
+            <li class="hl">Standardised the month-end template across the team.</li>
+            <li class="hl">Improved the employee pyramid and reduced headcount to meet the account's internal margin.</li>
+            <li>Lead a 40-member FP&amp;A team across 9 business units. I own planning, budgeting, forecasting and month-end P&amp;L close, with variance analysis against AOP and quarterly forecasts.</li>
+            <li>Business partner to senior leaders on financial decisions and strategic initiatives. Deployed a new financial module that improved management decision-making.</li>
+            <li>Prepare BPR and SLT packs for Commercial Directors for monthly business reviews, and build operating and financial plans with senior management.</li>
+            <li>Own AOP reporting, trend analysis and forecast templates, and build executive dashboards and performance reports.</li>
+            <li>Lead profitability and cost analysis to find the drivers of gross margin. Partner with accounting on month-end close and annual statutory audits.</li>
+            <li>Mentor and manage analysts, and streamline financial processes and reporting across teams.</li>
+          </ul>
+        </li>
+        <li class="job">
+          <p class="per">Aug 2018 – Aug 2022</p>
+          <h3>Senior Manager, Global FP&amp;A <span>· Conduent Business Services</span></h3>
+          <ul>
+            <li class="hl">Introduced vendor-level forecasting and a spend control mechanism that corrected cost movement. Six Sigma Green Belt project.</li>
+            <li>Led planning, budgeting, forecasting and variance analysis for Real Estate ($180M a year) and Enterprise Technology Solutions ($1.2B a year).</li>
+            <li>Owned Shared Services P&amp;L reporting to the CFO across India, the Philippines and Guatemala, with budget, forecast and trend comparisons in Essbase.</li>
+            <li>Led cost control and expense analysis in JDE and MFRP: actual vs forecast vs budget, vendor and PO-level analysis, and Capex control.</li>
+            <li>Ran monthly and quarterly business reviews on trends, risks and opportunities for senior stakeholders.</li>
+            <li>Built financial models and investment appraisals, and owned account-level P&amp;L and gross margin improvement for a key vertical.</li>
+            <li>Managed the Corporate Financial Reporting FP&amp;A team and co-owned business health goals with category heads.</li>
+          </ul>
+        </li>
+        <li class="job">
+          <p class="per">Aug 2016 – Aug 2018</p>
+          <h3>Finance Professional, Global FP&amp;A <span>· DXC Technology</span></h3>
+          <ul>
+            <li class="hl">Built the push-button allocation of head office cost to all regions.</li>
+            <li class="hl">Owned reconciliation between legacy CSC and DXC systems for revenue and operating profit during the merger.</li>
+            <li>Developed and maintained management reports and models: offering forecast, sales pack and budget plan.</li>
+            <li>Supported board reporting for the merged company with the CEO and CFO, including Sales decks and Q2–Q4 FY2018 press-release research.</li>
+            <li>Supported analytics and modelling for acquisitions and dispositions.</li>
+          </ul>
+        </li>
+        <li class="job">
+          <p class="per">Nov 2015 – Jul 2016</p>
+          <h3>Principal Financial Analyst, Global FP&amp;A <span>· Xerox Business Services</span></h3>
+          <ul>
+            <li class="hl">Built the FTE roadmap through contract closure to reduce headcount buffer.</li>
+            <li>Ran global SLA reporting for a major automotive client: monthly headcount management, reconciliation and billable FTE reporting.</li>
+            <li>Led attrition reporting and management reviews.</li>
+            <li>Analysed marketing spend against external benchmarks, tracked receivables ageing and kept revenue recognition compliant.</li>
+          </ul>
+        </li>
+        <li class="job">
+          <p class="per">Jun 2006 – Nov 2015</p>
+          <h3>Associate Manager, Business Finance <span>· Infosys BPM</span></h3>
+          <ul>
+            <li class="hl">Improved account margin from negative to 10% positive.</li>
+            <li>Owned quarterly budgets for the company's largest vertical (30% of revenue), with account-level P&amp;L and variance analysis for the CFO.</li>
+            <li>Managed invoicing and reconciliation for a leading US electronics distributor.</li>
+            <li>Monitored SLA performance and reported internal-control deviations through analytics and KPIs. Delivered ad-hoc reports for the CEO and CFO office.</li>
+            <li>Analysed actual vs forecast P&amp;L and revenue drivers, partnering with brand and channel teams on category growth.</li>
+            <li>Worked with operational and commercial finance to improve processes and controls, and led transactional testing to agreed scopes.</li>
+            <li>Built Financial Control team capability through training and performance management, and led the annual salary revision for about 400 contract staff.</li>
+          </ul>
+        </li>
+      </ol>
+
+      <div class="edu">
+        <span><b>Master's in Business Finance</b>2010</span>
+        <span><b>CA Intermediate</b>2009</span>
+        <span><b>Six Sigma Green Belt</b>Vendor-level forecasting and variance analysis, Conduent</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="alt">
+    <div class="wrap">
+      <div class="sechead"><p class="kicker">Contact</p><a class="home" href="#top">↑ Home</a></div>
+      <h2>Let's talk</h2>
+      <p class="sub">Open to conversations about FP&amp;A leadership and finance business partnering roles.</p>
+      <div class="contact">
+        <div class="cc"><div class="k">Phone</div><div class="v">+91 9900112834</div></div>
+        <div class="cc"><div class="k">Email</div><div class="v">dastgeer_siddapur@yahoo.com</div></div>
+        <div class="cc"><div class="k">LinkedIn</div><a class="v" href="https://www.linkedin.com/in/dastgeer-siddapur-2092638" rel="noopener">linkedin.com/in/dastgeer-siddapur-2092638</a></div>
+        <div class="cc"><div class="k">Location</div><div class="v">Bengaluru, India</div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© Dastgeer H Siddapur</div></footer>
+
+</body>
+</html>

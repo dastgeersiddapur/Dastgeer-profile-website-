@@ -4,17 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Personal website of Dastgeer H Siddapur, FP&amp;A leader in Bengaluru: business planning, budgeting, forecasting and P&amp;L management.">
+<meta name="theme-color" content="#d0e9d9">
+<meta property="og:title" content="Dastgeer H Siddapur">
+<meta property="og:description" content="FP&amp;A leader in Bengaluru: business planning, budgeting, forecasting and P&amp;L management.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230a6a67%27/%3E%3Ctext x=%2732%27 y=%2745%27 font-size=%2734%27 font-family=%27Arial%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27white%27%3EDS%3C/text%3E%3C/svg%3E">
 <title>Dastgeer H Siddapur</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: full-bleed deep-teal hero with an impact panel, then light bands: about, project cards with result badges, experience timeline, contact. */
 :root{
   --bg:#e3f1e7; --surface:#f1f9f3; --fg:#12212a; --muted:#4f6659; --line:#bfd9c7;
   --accent:#0a6a67; --accent-ink:#ffffff; --tint:#e0f0ee; --warm:#b4690e; --warm-tint:#fbefd9;
   --hero-bg:#d0e9d9; --hero-fg:#12303a; --hero-muted:#44625a; --hero-line:#a9cfb7; --hero-card:#eef8f1; --hero-accent:#0a6a67; --card:#d9ecdf;
-  --display:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --body:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --mono:'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  --display:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --mono:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0b1216; --surface:#121c22; --fg:#e6edf1; --muted:#97a8b3; --line:#24323b;
@@ -25,7 +32,8 @@
   --accent:#4cc3bd; --accent-ink:#06201f; --tint:#12302f; --warm:#f2b84b; --warm-tint:#33270f;
   --hero-bg:#0f2a2e; --hero-fg:#e8f3f2; --hero-muted:#9dbcc0; --hero-line:#24454b; --hero-card:#163840; --hero-accent:#f2b84b; --card:#16252c; color-scheme:dark;}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+img{max-width:100%;height:auto}
 body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6;margin:0}
 a{color:var(--accent)}
 a:focus-visible,.btn:focus-visible{outline:2px solid var(--hero-accent);outline-offset:3px;border-radius:3px}
@@ -54,7 +62,6 @@ nav a:focus-visible{outline:2px solid var(--hero-accent);outline-offset:3px}
 .hero-grid>*{min-width:0}
 .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--hero-accent);margin:0 0 18px}
 h1{font-size:clamp(2.6rem,7.4vw,5rem);line-height:.98;letter-spacing:-.035em;margin:0 0 22px;font-weight:700;text-wrap:balance}
-h1 span{color:var(--hero-accent)}
 .lede{font-size:clamp(1.05rem,2.2vw,1.25rem);color:var(--hero-muted);max-width:34em;margin:0 0 30px}
 .lede strong{color:var(--hero-fg);font-weight:600}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
@@ -91,12 +98,6 @@ h2{font-size:clamp(1.6rem,3.6vw,2.2rem);letter-spacing:-.02em;margin:0 0 8px;tex
 /* project cards */
 .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px;display:flex;flex-direction:column;gap:12px;min-width:0}
-.card.feature{grid-column:1/-1;display:grid;grid-template-columns:260px 1fr;gap:12px 32px;background:var(--hero-bg);color:var(--hero-fg);border-color:var(--hero-line)}
-.card.feature .co{color:var(--hero-muted)}
-.card.feature li{color:var(--hero-fg)}
-.card.feature .tags span{background:var(--hero-card);color:var(--hero-accent)}
-.card.feature .badge{background:var(--hero-card);color:var(--hero-accent);border-color:var(--hero-line)}
-.card.feature p{color:var(--hero-muted)}
 .card>*{min-width:0}
 .co{font-family:var(--mono);font-size:12.5px;color:var(--muted);letter-spacing:.02em}
 .card h3{font-size:1.2rem;letter-spacing:-.01em;margin:0;line-height:1.25;text-wrap:balance}
@@ -104,12 +105,9 @@ h2{font-size:clamp(1.6rem,3.6vw,2.2rem);letter-spacing:-.02em;margin:0 0 8px;tex
 .card ul{margin:0;padding-left:1.1em;font-size:15.5px}
 .card li{margin-bottom:6px}
 .badge{align-self:flex-start;font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:13px;font-weight:500;padding:6px 12px;border-radius:6px;background:var(--warm-tint);color:var(--warm);border:1px solid transparent}
-.feature .side{display:flex;flex-direction:column;gap:12px}
-.feature .big{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:clamp(1.8rem,4vw,2.6rem);font-weight:500;color:var(--hero-accent);line-height:1.1}
-.feature .big small{display:block;font-size:13px;color:var(--hero-muted);font-weight:400;margin-top:8px;letter-spacing:0}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
 .tags span{font-family:var(--mono);font-size:11.5px;padding:3px 8px;background:var(--tint);color:var(--accent);border-radius:4px}
-.more{margin-top:20px;padding:16px 18px;border:1px dashed var(--line);border-radius:10px;color:var(--muted);font-size:14.5px}
+.more{margin-top:0;display:flex;align-items:center;padding:16px 18px;border:1px dashed var(--line);border-radius:10px;color:var(--muted);font-size:14.5px}
 
 /* timeline */
 .tl{list-style:none;margin:0;padding:0;position:relative}
@@ -144,8 +142,7 @@ footer{padding-block:28px 40px;color:var(--muted);font-size:13px;font-family:var
   .hero-grid{grid-template-columns:1fr;gap:36px;padding-block:36px 40px}
   .about{grid-template-columns:1fr;gap:32px}
   .cards{grid-template-columns:1fr}
-  .card.feature{grid-template-columns:1fr}
-  .stats{grid-template-columns:repeat(2,1fr)}
+    .stats{grid-template-columns:repeat(2,1fr)}
   .stat:nth-child(3){border-left:0;padding-left:0}
   .stat:nth-child(n+3){border-top:1px solid var(--hero-line)}
   .contact{grid-template-columns:1fr}
@@ -192,7 +189,7 @@ footer{padding-block:28px 40px;color:var(--muted);font-size:13px;font-family:var
       <div class="stat" role="listitem"><div class="n">20</div><div class="l">years in finance and FP&amp;A</div></div>
       <div class="stat" role="listitem"><div class="n">$1.2B</div><div class="l">annual cost base planned and reported</div></div>
       <div class="stat" role="listitem"><div class="n">40</div><div class="l">analysts led across 9 business units</div></div>
-      <div class="stat" role="listitem"><div class="n">4</div><div class="l">countries: India, Philippines, Guatemala, US</div></div>
+      <div class="stat" role="listitem"><div class="n">5</div><div class="l">countries: India, Philippines, Guatemala, US, Australia</div></div>
     </div>
   </div>
 </header>
@@ -209,7 +206,7 @@ footer{padding-block:28px 40px;color:var(--muted);font-size:13px;font-family:var
       <div>
         <p class="label">Core skills</p>
         <ul class="skills">
-          <li>AOP, budgeting, forecasting</li><li>Variance and bridge analysis</li><li>P&amp;L ownership</li><li>Capex and Opex control</li><li>Financial modelling</li><li>Business partnering</li><li>Executive dashboards and MIS</li><li>Team leadership</li><li>Advanced Excel</li><li>Essbase</li><li>JDE / MFRP</li>
+          <li>AOP, budgeting, forecasting</li><li>Variance and bridge analysis</li><li>P&amp;L ownership</li><li>Capex and Opex control</li><li>Cost control</li><li>S/4HANA</li><li>Financial modelling</li><li>Business partnering</li><li>Executive dashboards and MIS</li><li>Team leadership</li><li>Advanced Excel</li><li>Essbase</li><li>JDE / MFRP</li>
         </ul>
       </div>
     </div>
@@ -294,8 +291,20 @@ footer{padding-block:28px 40px;color:var(--muted);font-size:13px;font-family:var
           </ul>
           <div class="tags"><span>FTE planning</span><span>SLA reporting</span><span>Attrition</span></div>
         </article>
+        <article class="card">
+          <span class="co">Finance transformation</span>
+          <h3>S/4HANA implementation: moving from SAP to S/4HANA</h3>
+          <p>Worked closely with the IT team on the move from SAP to S/4HANA, covering the finance data that had to be right on day one.</p>
+          <ul>
+            <li>Worked on all Opex and Capex cost line items.</li>
+            <li>Worked on revenue.</li>
+            <li>Moved open purchase orders to the new system.</li>
+          </ul>
+          <span class="badge">SAP → S/4HANA</span>
+          <div class="tags"><span>S/4HANA</span><span>Opex / Capex</span><span>Open POs</span></div>
+        </article>
+        <div class="more">More projects coming soon.</div>
       </div>
-      <div class="more">More projects coming soon.</div>
     </div>
   </section>
 
